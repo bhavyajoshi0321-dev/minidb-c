@@ -13,7 +13,7 @@ jobs:
           python-version: '3.12'
       - run: clang -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 minidb.c -o minidb
         if: runner.os != 'Windows'
-      - run: clang -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 minidb.c -o minidb.exe
+      - run: clang -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -D_CRT_SECURE_NO_WARNINGS minidb.c -o minidb.exe
         if: runner.os == 'Windows'
       - run: python tests/test.py
       - name: Deterministic benchmark (Linux)
