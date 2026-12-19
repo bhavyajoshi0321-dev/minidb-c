@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: make test CC=clang CFLAGS='-std=c17 -g -O1 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
