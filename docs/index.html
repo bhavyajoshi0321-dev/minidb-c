@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Trace a hash lookup and inspect a MiniDB record byte by byte."><title>MiniDB · The Record Room</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="mast"><a href="./" class="mark"><span aria-hidden="true">▤</span> MiniDB</a><span class="folio">SYSTEMS LAB / 01</span><a class="source" href="https://github.com/bhavyajoshi0321-dev/minidb-c">View C source ↗</a></header>
+<section class="intro" aria-labelledby="title"><p class="eyebrow">BINARY STORAGE EXPLORER</p><h1 id="title">The Record Room<span>.</span></h1><p>Find a record two ways. Then crack it open to see exactly what’s stored on disk.</p><div class="badges"><span>READ-ONLY BROWSER MODEL</span><span>6 SYNTHETIC RECORDS</span></div></section>
+<section class="console" aria-labelledby="console-title"><div class="heading"><div><p class="eyebrow">01 / FOLLOW THE LOOKUP</p><h2 id="console-title">Trace a key</h2></div><p>The browser models the C engine’s lookup steps. Counts show record reads after opening the file, not hardware I/O or speed.</p></div>
+<div class="controls"><div><label for="key">Fixture key</label><select id="key"><option value="65537">65537 · hash collision</option><option value="98305">98305 · missing key</option><option value="42">42 · direct hit</option><option value="1">1 · first record</option><option value="32769">32769 · hash collision</option></select></div>
+<div class="actions"><button id="step">Next step <span aria-hidden="true">→</span></button><button id="all" class="ghost">Show result</button><button id="reset" class="bare">Reset trace</button></div></div>
+<p id="status" class="status" role="status"></p>
+<div class="paths"><section aria-labelledby="index-title"><header><div><p class="eyebrow">IN-MEMORY INDEX</p><h3 id="index-title">Hash and probe</h3></div><span class="count" id="index-count"></span></header><ol id="index-log" class="log"></ol></section>
+<section aria-labelledby="scan-title"><header><div><p class="eyebrow">ON-DISK RECORDS</p><h3 id="scan-title">Sequential scan</h3></div><span class="count" id="scan-count"></span></header><ol id="scan-log" class="log"></ol></section></div></section>
+<section class="bytes" aria-labelledby="bytes-title"><div class="heading"><div><p class="eyebrow">02 / INSPECT THE FILE</p><h2 id="bytes-title">Byte ledger</h2></div><p>Choose a record below. Each field shows its byte offset and real encoding for this fixture.</p></div>
+<div class="record-controls"><label for="inspect">Inspect record</label><select id="inspect"></select><span class="hint">File starts with ASCII <code>MINIDB01</code></span></div><div id="fields" class="fields"></div>
+</section>
+<footer><span>Built by Bhavya Joshi</span><span>Deterministic fixture · No backend · Not a live benchmark</span></footer>
+</main><script type="module" src="app.js"></script></body></html>

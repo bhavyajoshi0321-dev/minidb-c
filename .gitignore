@@ -1,0 +1,4 @@
+minidb
+minidb.exe
+*.db
+__pycache__/
